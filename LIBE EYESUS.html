@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>የቅዱስ ልበ እየሱስ መሃበር/The Sacred Heart of Jesus</title>
+    <style>
+        /* --- Base Styles & Reset --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+
+        /* --- Navigation Bar --- */
+        header {
+            background-color: #7a1c1c; /* Deep Crimson/Burgundy */
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            color: #fff;
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            color: #f5e6cc; /* Soft gold/cream */
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #ffffff;
+        }
+
+        /* --- Hero Slider Section --- */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 70vh;
+            margin-top: 60px; /* Offset for fixed nav */
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        .slides {
+            display: flex;
+            width: 300%;
+            height: 100%;
+            transition: transform 0.8s ease-in-out;
+        }
+
+        .slide {
+            width: 33.333%;
+            height: 100%;
+            position: relative;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.65; /* Darkens image slightly to make text pop */
+        }
+
+        .slide-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #fff;
+            text-align: center;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+            width: 80%;
+        }
+
+        .slide-text h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #f5e6cc;
+        }
+
+        .slide-text p {
+            font-size: 1.2rem;
+        }
+
+        /* Slider Controls */
+        .prev, .next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            padding: 1rem;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: background-color 0.3s;
+            z-index: 10;
+        }
+
+        .prev:hover, .next:hover {
+            background-color: rgba(122, 28, 28, 0.8);
+        }
+
+        .prev { left: 10px; border-radius: 0 5px 5px 0; }
+        .next { right: 10px; border-radius: 5px 0 0 5px; }
+
+        /* --- Main Content Sections --- */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: #7a1c1c;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: #d4af37; /* Gold accent line */
+            margin: 10px auto 0;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- Devotion / Features Cards --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid #7a1c1c;
+        }
+
+        .card h3 {
+            color: #7a1c1c;
+            margin-bottom: 1rem;
+        }
+
+        /* --- Footer / Contact --- */
+        footer {
+            background-color: #222;
+            color: #bbb;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        footer h3 {
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info p {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .copyright {
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            border-top: 1px solid #444;
+            padding-top: 1.5rem;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .slide-text h1 { font-size: 2rem; }
+            .slide-text p { font-size: 1rem; }
+            .nav-links { display: none; } /* Simplified for single-page brevity */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+
+            <div class="logo">ልበ እየሱስ</div>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#devotions">Devotions</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="slider-container" id="home">
+        <div class="slides" id="slideTrack">
+            <div class="slide">
+                <img src="./1.jpg" alt="Sacred Heart Artwork">
+                <div class="slide-text">
+                    <h1>The Sacred Heart of Jesus</h1>
+                    <p>"Learn from me, for I am meek and humble of heart." — Matthew 11:29</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="./2.jpg" alt="Church Community">
+                <div class="slide-text">
+                    <h1>Join Our Community</h1>
+                    <p>Growing together in prayer, fellowship, and boundless divine love.</p>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="./3.jpg" alt="First Friday Adoration">
+                <div class="slide-text">
+                    <h1>First Friday Devotions</h1>
+                    <p>Honoring the traditional 9 First Fridays with adoration and Holy Mass.</p>
+                </div>
+            </div>
+        </div>
+        <button class="prev" onclick="moveSlide(-1)">&#10094;</button>
+        <button class="next" onclick="moveSlide(1)">&#10095;</button>
+    </div>
+
+    <section id="about">
+        <h2>About Our Group</h2>
+        <p>Welcome to the Sacred Heart of Jesus parish community. Our mission is to promote deep, transformative devotion to the burning love of Christ represented by His Sacred Heart. Through communal prayer, acts of reparation, and charitable works, we strive to make His love visible within our local church and wider community.</p>
+    </section>
+
+    <section id="devotions" style="background-color: #f0f0f0;">
+        <h2>Our Devotions & Pillars</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>The First Fridays</h3>
+                <p>We gather every consecutive first Friday of the month for Confession, Mass, and dedicated prayers of reparation to the Sacred Heart.</p>
+            </div>
+            <div class="card">
+                <h3>Acts of Charity</h3>
+                <p>Spreading Christ's love practically by visiting the sick, etc....</p>
+            </div>
+            <div class="card">
+                <h3>Spiritual Growth</h3>
+                <p>Participate in our monthly scriptural reflections, rosary circles, and annual parish retreats dedicated to spiritual renewal.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="contact-info">
+            <h3>Connect With Us</h3>
+            <p><strong>Meeting Times:</strong> Every 1st Sunday after morning Mass</p>
+            <p><strong>Location:</strong> Saint Franciscus Parish, Addis Ababa, Ethiopia</p>
+            <p><strong>Email:</strong> sacredheart@parishchurch.org</p>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2026 Sacred Heart of Jesus Church Group / የቅዱስ ልበ እየሱስ መሃበር. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.getElementById('slideTrack');
+        const totalSlides = document.querySelectorAll('.slide').length;
+
+        function updateSlider() {
+            // Calculates the percentage shift based on current slide index
+            slides.style.transform = `translateX(-${currentSlide * 33.333}%)`;
+        }
+
+        function moveSlide(direction) {
+            currentSlide += direction;
+            
+            // Loop controls
+            if (currentSlide >= totalSlides) {
+                currentSlide = 0;
+            } else if (currentSlide < 0) {
+                currentSlide = totalSlides - 1;
+            }
+            
+            updateSlider();
+        }
+
+        // Automatic sliding option (switches pictures every 5 seconds)
+        setInterval(() => {
+            moveSlide(1);
+        }, 5000);
+    </script>
+</body>
+</html>
